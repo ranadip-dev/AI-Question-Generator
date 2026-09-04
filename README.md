@@ -354,12 +354,42 @@ The application is built defensively and handles failures cleanly without stack 
 
 ---
 
-## Security & Best Practices
+## Security Check & Best Practices
 
-- **No Secrets in Code:** `GROQ_API_KEY` is loaded dynamically from `.env`.
-- **Git Protection:** `.env` and `output/*.txt`/`output/*.json` are ignored by `.gitignore`.
-- **Safe Parsing:** Uses `json.loads()` and strict regex extraction; never uses unsafe `eval()`.
-- **Type Safety & Hints:** Uses standard Python 3.11+ type annotations.
+The **AI Question Generator** application adheres to industry-standard security practices for Python application development, environment management, and API integration.
+
+### Security Audit Checklist
+
+| Security Check | Status | Verification Mechanism |
+| :--- | :---: | :--- |
+| **No Hardcoded API Keys** | ✅ PASSED | Secrets loaded exclusively via `python-dotenv` from local `.env` |
+| **Git Leakage Prevention** | ✅ PASSED | `.env` explicitly listed in `.gitignore`; `.env.example` provided as template |
+| **No Unsafe Execution (`eval`)** | ✅ PASSED | All AI JSON responses parsed strictly via `json.loads()` and safe regex extraction |
+| **Zero Code Injection Surface** | ✅ PASSED | User terminal inputs validated with type casts and strict range constraints |
+| **Offline Test Isolation** | ✅ PASSED | Pytest suite uses `unittest.mock` to prevent external network or API key calls |
+| **Exception Sanitization** | ✅ PASSED | Internal stack traces masked from end users; friendly error notices displayed |
+| **Terminal Output Encoding Safety** | ✅ PASSED | `sys.stdout` reconfigured to UTF-8 to prevent `charmap` Unicode buffer crashes |
+
+---
+
+### Detailed Security Measures
+
+1. **Secret & Credential Isolation:**
+   - The application expects `GROQ_API_KEY` to be passed as an environment variable or loaded from an uncommitted `.env` file in the project root.
+   - Source code files (`config.py`, `groq_client.py`, `app.py`) contain zero hardcoded credentials or fallback tokens.
+   - `.gitignore` ensures `.env`, Python bytecode (`__pycache__`), virtual environments (`venv/`), and user output data (`output/*.txt`, `output/*.json`) are never tracked in Git.
+
+2. **Safe Data Parsing:**
+   - Response validation (`validator.py`) uses strict schema enforcement.
+   - Response parsing uses `re` and standard `json.loads()`. Unsafe Python code evaluation mechanisms (`eval()`, `exec()`, `pickle.loads()`) are not used anywhere in the codebase.
+
+3. **Input Validation & Crash Prevention:**
+   - Input functions (`utils/input_handler.py`) enforce non-empty strings, integer conversions, and integer bounds (`1 <= count <= 50`).
+   - Invalid user inputs trigger helpful guidance messages and retry loops without breaking program execution.
+
+4. **Hermetic Testing:**
+   - All unit tests in `tests/` patch the `GroqClient` using `unittest.mock.patch`.
+   - Running `pytest` requires zero external network calls or API credentials.
 
 ---
 
