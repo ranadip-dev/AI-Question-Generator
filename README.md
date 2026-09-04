@@ -150,7 +150,7 @@ pip install -r requirements.txt
 
 1. Visit the Groq Console at [https://console.groq.com](https://console.groq.com).
 2. Sign in or create a free account.
-3. Navigate to **API Keys** and generate a new API key (e.g., `gsk_...`).
+3. Navigate to **API Keys** and generate a new API key.
 
 ### Creating the `.env` File
 
@@ -164,10 +164,10 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Add your actual Groq API key:
+Add your Groq API key:
 
 ```env
-GROQ_API_KEY=gsk_your_actual_groq_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
 > **Security Note:** The `.env` file is excluded from Git version control via `.gitignore`. Never commit API keys to version control.
