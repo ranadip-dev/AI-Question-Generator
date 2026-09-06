@@ -188,11 +188,33 @@ Other compatible models on Groq include:
 
 ## How to Run the Application
 
-Execute `app.py` from your terminal:
+### Terminal Quick Start (One-Liner Execution)
 
-```bash
-python app.py
+#### Windows (PowerShell / Command Prompt):
+```powershell
+cd D:\MyProject\AI-Question-Generator; python app.py
 ```
+
+#### macOS / Linux:
+```bash
+cd AI-Question-Generator && python3 app.py
+```
+
+### Standard Execution Flow
+
+1. Activate your virtual environment (if configured):
+   ```bash
+   # Windows PowerShell
+   .\venv\Scripts\activate
+
+   # macOS/Linux
+   source venv/bin/activate
+   ```
+
+2. Run the main CLI entry point:
+   ```bash
+   python app.py
+   ```
 
 ---
 
