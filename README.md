@@ -25,6 +25,7 @@ An intelligent, terminal-based Python CLI application that generates educational
   - [MCQ JSON Schema](#mcq-json-schema)
   - [Short Question JSON Schema](#short-question-json-schema)
 - [Saving Generated Questions](#saving-generated-questions)
+- [Deployment & Distribution](DEPLOYMENT.md)
 - [Testing](#testing)
 - [Error Handling](#error-handling)
 - [Security & Best Practices](#security--best-practices)
